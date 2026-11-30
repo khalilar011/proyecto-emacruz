@@ -12,7 +12,7 @@ const elements = Object.fromEntries(
   [
     "barrio-count", "barrio-search", "barrio-select", "search-status", "empty-state", "result", "result-id",
     "result-name", "result-uv", "result-frequency", "service-status", "status-title", "status-badge", "status-message",
-    "status-details", "status-disclaimer", "next-service", "next-time", "next-truck", "coverage-uv", "map-reference",
+    "status-details", "status-disclaimer", "next-service", "next-time", "next-truck",
     "week-grid", "load-error", "selected-map-hint", "main-map", "map-tabs", "open-map", "map-dialog", "dialog-title",
     "dialog-image", "close-map", "incident-source",
   ].map((id) => [id.replaceAll("-", "_"), document.getElementById(id)]),
@@ -106,7 +106,7 @@ function renderStatus(barrio) {
     item.append(strong, document.createTextNode(escapeText(value)));
     elements.status_details.append(item);
   }
-  elements.status_disclaimer.textContent = "SIMULACIÓN ACADÉMICA — NO ES UN AVISO OFICIAL. Incidencia manual; no es telemetría ni confirmación de EMACRUZ.";
+  elements.status_disclaimer.textContent = "Incidencia simulada.";
 }
 
 function renderNext(barrio) {
@@ -150,8 +150,6 @@ function renderBarrio(barrio) {
   elements.result_name.textContent = barrio.nombre;
   elements.result_uv.textContent = `Unidad Vecinal ${barrio.uv}`;
   elements.result_frequency.textContent = String(barrio.frecuencia_semanal);
-  elements.coverage_uv.textContent = String(barrio.uv);
-  elements.map_reference.textContent = `En el mapa figura como “${barrio.nombre_mapa}”.`;
   elements.selected_map_hint.textContent = `Referencia seleccionada: ${barrio.nombre_mapa}, UV ${barrio.uv}. Abre el mapa y busca ese rótulo.`;
   renderStatus(barrio);
   renderNext(barrio);

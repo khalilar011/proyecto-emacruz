@@ -11,7 +11,7 @@ const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "u
 const hash = (relativePath) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, relativePath))).digest("hex");
 
 const protectedHashes = {
-  "web/app.js": "4246ec607a47aaa42a5ffde4bb37c60f814b691b66c6640eaf25944e60f35b82",
+  "web/app.js": "2c2648a1982b4f83aeae5dc414f418e0dbcc4faae8b7aab781fcdedc90bb0d29",
   "web/incidents.js": "3eee6d2bd7d618c6e3ada77a4bb8dd2062b9bf1adfaf331f34a5ac265be95ed0",
   "web/map-viewer.js": "8ef166c23919135fa2bd8300803304d472fd931161b598568e2b0f5bfc42e90f",
   "web/schedule-utils.js": "eed8abc0c9c90c869ddf75dbefee5395f3e8939ccd19eb59f2a1a9f0404cca2e",
@@ -46,7 +46,7 @@ for (const [relativePath, themePath, faviconPath, logoPath] of pages) {
   assert.match(html, /data-theme-toggle/);
 }
 
-const requiredPublicIds = ["barrio-count", "barrio-search", "barrio-select", "search-status", "result", "service-status", "open-map", "main-map", "map-tabs", "map-dialog", "dialog-image"];
+const requiredPublicIds = ["barrio-count", "barrio-search", "barrio-select", "search-status", "result", "result-uv", "service-status", "open-map", "main-map", "map-tabs", "map-dialog", "dialog-image"];
 const requiredSimulationIds = ["route-map", "route-truck", "simulation-clock", "state-badge", "next-destination", "start-simulation", "pause-simulation", "reset-simulation", "metric-total", "metric-travel", "metric-collection", "metric-delay", "metric-stops", "metric-finish"];
 const requiredAdminIds = ["login-form", "incident-form", "target-type", "target-id", "incident-state", "reason-code", "publish-button", "status-filter", "alerts-body", "logout"];
 const requiredMiningIds = ["refresh-analysis", "data-mode", "period-start", "period-end", "neighborhood-filter", "truck-filter", "analysis-period-start", "analysis-period-end", "analysis-execution-at", "analysis-execution-type", "neighborhood-chart", "timeline-chart", "rules-list", "findings-list", "logout"];
@@ -55,6 +55,12 @@ for (const [relativePath, ids] of [["web/index.html", requiredPublicIds], ["web/
   const html = read(relativePath);
   for (const id of ids) assert.ok(html.includes(`id="${id}"`), `Falta #${id} en ${relativePath}`);
 }
+
+const publicPage = read("web/index.html");
+const simulationPage = read("web/simulacion/index.html");
+assert.doesNotMatch(publicPage, /id="(?:coverage-uv|map-reference|informacion)"|Qué significa este prototipo|Ruta operativa:/);
+for (const html of [publicPage, simulationPage]) assert.doesNotMatch(html, /href="(?:\.\.\/)?#informacion"/);
+assert.doesNotMatch(simulationPage, /class="simulation-warning"/);
 
 for (const asset of [
   "web/assets/brand/alerta-ruta-mark.webp",

@@ -22,7 +22,7 @@
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="Alerta Ruta, inicio"><span class="brand-icon"><img src="assets/brand/alerta-ruta-mark.webp" alt="" width="52" height="52" /></span><span><strong>Alerta Ruta</strong><small>Sistema inteligente de alertas</small></span></a>
       <div class="header-actions">
-        <nav aria-label="Navegación principal"><a href="#consulta">Consulta</a><a href="#mapa">Mapa</a><a href="#informacion">Información</a><a href="simulacion/">Simulación de ruta</a><a href="admin/">Administración</a></nav>
+        <nav aria-label="Navegación principal"><a href="#consulta">Consulta</a><a href="#mapa">Mapa</a><a href="simulacion/">Simulación de ruta</a><a href="admin/">Administración</a></nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema" aria-pressed="false"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7a8.5 8.5 0 1 0 11.7 11.7Z"></path></svg><span class="visually-hidden">Cambiar tema</span></button>
       </div>
     </header>
@@ -52,10 +52,7 @@
             <p id="status-disclaimer" class="status-disclaimer">Se refiere a incidencias registradas en este prototipo, no a una confirmación operativa en tiempo real.</p>
             <p id="incident-source" class="data-source">Fuente de incidencias: cargando…</p>
           </section>
-          <div class="summary-grid">
-            <section class="info-card next-card"><p class="label">Próximo servicio programado</p><h3 id="next-service">—</h3><p id="next-time"></p><div><span>Camión simulado</span><strong id="next-truck">—</strong></div></section>
-            <section class="info-card"><p class="label">Cobertura</p><h3>UV <span id="coverage-uv">—</span></h3><p>Ruta operativa: no disponible en la fuente.</p><p id="map-reference"></p></section>
-          </div>
+          <section class="info-card next-card"><p class="label">Próximo servicio programado</p><h3 id="next-service">—</h3><p id="next-time"></p><div><span>Camión simulado</span><strong id="next-truck">—</strong></div></section>
           <section class="week-card" aria-labelledby="week-title"><div><p class="label">Semana tipo</p><h3 id="week-title">Días, horarios y camiones simulados</h3></div><div id="week-grid" class="week-grid"></div></section>
         </article>
         <div id="load-error" class="error-panel" hidden role="alert"><strong>No se pudieron cargar los datos.</strong><p>Comprueba los JSON de <code>web/data/</code> y abre el sitio mediante un servidor HTTP.</p></div>
@@ -66,11 +63,6 @@
         <div class="map-frame"><img id="main-map" src="assets/maps/distrito-2-barrios.webp" alt="Mapa de conformación de barrios del Distrito Municipal N.º 2" /></div>
         <div id="map-tabs" class="map-tabs" aria-label="Mapas disponibles"></div>
         <p class="map-note">Las imágenes sirven para orientación. No contienen coordenadas, GPS, posiciones de camiones ni trayectorias oficiales.</p>
-      </section>
-
-      <section id="informacion" class="section information" aria-labelledby="info-title">
-        <div class="section-heading"><p class="eyebrow">Antes de usar la información</p><h2 id="info-title">Qué significa este prototipo</h2></div>
-        <div class="information-grid"><article><span>01</span><h3>Programación simulada</h3><p>Las ventanas horarias son por barrio, no horas de llegada a cada domicilio.</p></article><article><span>02</span><h3>Incidencias administradas</h3><p>Administradores autorizados publican incidencias simuladas; el JSON local es el respaldo.</p></article><article><span>03</span><h3>Sin seguimiento en vivo</h3><p>No hay GPS, API meteorológica ni confirmación automática de recorridos.</p></article></div>
       </section>
     </main>
 

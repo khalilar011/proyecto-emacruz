@@ -14,12 +14,7 @@
 .route-identity strong { margin: 5px 0 8px; color: #fff; font-size: 2.1rem; line-height: 1; letter-spacing: -.05em; }
 .route-identity small { color: #8ee8c7; font-weight: 750; }
 
-.simulation-warning { display: flex; width: calc(100% - 48px); margin: -1px auto 18px; padding: 13px 17px; border: 1px solid color-mix(in srgb, var(--yellow) 55%, var(--line)); border-top: 0; border-radius: 0 0 17px 17px; gap: 12px; align-items: flex-start; background: color-mix(in srgb, var(--delay-soft) 86%, var(--surface)); box-shadow: var(--shadow-sm); }
-.simulation-warning > span { display: grid; width: 29px; height: 29px; border-radius: 9px; place-items: center; flex: 0 0 auto; color: #102631; background: var(--yellow); font-weight: 950; }
-.simulation-warning strong { color: var(--ink-strong); }
-.simulation-warning p { margin: 1px 0 0; color: var(--muted); font-size: .84rem; }
-
-.simulation-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(280px, .72fr); gap: 14px; align-items: stretch; }
+.simulation-grid { display: grid; margin-top: 14px; grid-template-columns: minmax(0, 2.1fr) minmax(280px, .72fr); gap: 14px; align-items: stretch; }
 .route-card, .control-card, .stops-section, .metrics-section, .model-note { border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .route-card { min-width: 0; overflow: hidden; }
 .route-card-header { display: flex; padding: 20px 22px 14px; align-items: center; justify-content: space-between; gap: 18px; }
@@ -141,7 +136,6 @@
   .simulation-hero h1 { font-size: clamp(2.55rem, 13vw, 3.65rem); }
   .simulation-kicker { font-size: .62rem; }
   .route-identity { width: min(220px, 100%); min-width: 0; padding: 16px; justify-self: end; }
-  .simulation-warning { width: calc(100% - 24px); }
   .route-card-header { padding: 17px 17px 12px; }
   .route-stage { margin: 0 8px; overflow-x: auto; }
   #route-map { width: 760px; max-width: none; min-height: 337px; }
@@ -160,7 +154,6 @@
 @media (max-width: 390px) {
   .simulation-main { width: calc(100% - 18px); }
   .simulation-hero { padding-right: 18px; padding-left: 18px; }
-  .simulation-warning { width: calc(100% - 18px); }
   .simulation-clock { min-width: 104px; }
   .simulation-clock time { font-size: 1.5rem; }
   .route-card-header h2 { font-size: 1.45rem; }
