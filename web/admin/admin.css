@@ -52,6 +52,9 @@ label small { display: block; margin-top: 5px; color: var(--muted); font-weight:
 .date-presets span { color: var(--ink); font-weight: 820; }
 .date-presets button { min-height: 36px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--green-dark); background: var(--surface); font-weight: 750; cursor: pointer; }
 .date-presets button:hover, .date-presets button:focus-visible { background: var(--green-soft); }
+.delay-recommendation { margin-top: -8px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); color: var(--ink); font-size: .8rem; }
+.delay-recommendation p { margin: 4px 0 0; color: var(--muted); }
+.delay-recommendation button { margin-top: 8px; font-size: .8rem; }
 .scope-preview { min-height: 74px; padding: 13px; border: 1px solid color-mix(in srgb, var(--green) 24%, var(--line)); border-radius: 12px; color: var(--muted); background: var(--green-soft); font-size: .78rem; }
 .scope-preview strong { color: var(--ink); }
 .scope-preview p { margin: 8px 0 0; }

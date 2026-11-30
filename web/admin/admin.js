@@ -12,6 +12,7 @@ const elements = Object.fromEntries([
   "dashboard", "session-user", "logout", "incident-form", "incident-id", "form-title", "cancel-edit",
   "target-type", "target-id", "target-coverage", "neighborhoods", "incident-state", "reason-code", "reason-detail", "reason-detail-field",
   "delay-minutes", "delay-field", "starts-at", "expires-at", "next-service-window", "now-window", "notes", "scope-preview", "publish-button", "form-message",
+  "delay-recommendation", "delay-recommendation-text", "delay-recommendation-detail", "apply-delay-recommendation",
   "status-filter", "alerts-body", "alerts-message",
 ].map((id) => [id.replaceAll("-", "_"), document.getElementById(id)]));
 
@@ -21,6 +22,66 @@ let incidents = [];
 let realtimeChannel;
 let refreshTimer;
 let currentUser;
+let delayStats;
+let delayStatsRequested = false;
+let delayRecommendation = null;
+
+const recommendationScopes = {
+  services: "Servicios afectados (camión, barrio, día y turno)",
+  "truck-days": "Estimación más general para los mismos camiones y días",
+  trucks: "Estimación más general para los mismos camiones",
+  reason: "Estimación más general para todos los servicios",
+};
+
+function renderDelayRecommendation(scope = currentScope()) {
+  const isDelay = elements.incident_state.value === "DEMORA";
+  elements.delay_recommendation.hidden = !isDelay;
+  delayRecommendation = null;
+  if (!isDelay) return;
+
+  const reason = elements.reason_code.value;
+  elements.apply_delay_recommendation.hidden = true;
+  elements.delay_recommendation_detail.hidden = true;
+  if (!scope.servicios.length || !Object.hasOwn(reasonLabels, reason)) {
+    elements.delay_recommendation_text.textContent = "Elige un motivo y una vigencia con servicios afectados para obtener una sugerencia.";
+    return;
+  }
+  if (!delayStats) {
+    elements.delay_recommendation_text.textContent = delayStats === null
+      ? "La recomendación sintética no está disponible."
+      : "Cargando estadísticas sintéticas…";
+    return;
+  }
+  delayRecommendation = AlertaRutaDelayEstimate.estimate(delayStats, catalog.servicios, scope.servicios, reason);
+  if (!delayRecommendation) {
+    elements.delay_recommendation_text.textContent = "No hay suficientes observaciones sintéticas para este motivo.";
+    return;
+  }
+  const { minutes, count, level } = delayRecommendation;
+  elements.delay_recommendation_text.textContent = `Recomendación basada en datos sintéticos: ${minutes} minutos`;
+  const trucks = level === "reason" ? "" : ` · ${scope.camiones.join(", ")}`;
+  elements.delay_recommendation_detail.textContent = `${recommendationScopes[level]}${trucks} · ${reasonLabels[reason]} · ${count.toLocaleString("es-BO")} observaciones sintéticas`;
+  elements.delay_recommendation_detail.hidden = false;
+  elements.apply_delay_recommendation.hidden = false;
+}
+
+async function loadDelayStats() {
+  if (delayStatsRequested) return;
+  delayStatsRequested = true;
+  try {
+    if (typeof AlertaRutaDelayEstimate === "undefined") throw new Error("Estimador no disponible");
+    const response = await fetch("../data/demoras-sinteticas.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Estadísticas no disponibles");
+    const data = await response.json();
+    if (!data.byService || typeof data.byService !== "object" || Array.isArray(data.byService)) {
+      throw new Error("Estadísticas inválidas");
+    }
+    delayStats = data.byService;
+  } catch (_) {
+    delayStats = null;
+  }
+  renderDelayRecommendation();
+}
 
 function configured() {
   return adminCore.isConfigured(config, window.supabase);
@@ -137,6 +198,7 @@ function currentScope() {
 
 function updateScope() {
   const scope = currentScope();
+  renderDelayRecommendation(scope);
   elements.scope_preview.replaceChildren();
   const strong = document.createElement("strong");
   strong.textContent = scope.servicios.length
@@ -220,6 +282,7 @@ function updateReasonFields() {
   elements.reason_detail.required = other;
   if (!other) elements.reason_detail.value = reasonLabels[elements.reason_code.value];
   else if (Object.values(reasonLabels).includes(elements.reason_detail.value)) elements.reason_detail.value = "";
+  renderDelayRecommendation();
 }
 
 async function loadCatalog() {
@@ -380,6 +443,7 @@ async function showSession(session) {
   elements.dashboard.hidden = false;
   elements.logout.hidden = false;
   elements.session_user.textContent = access.profile.display_name || session.user.email;
+  void loadDelayStats();
   await loadIncidents();
   if (!realtimeChannel) {
     realtimeChannel = client.channel("admin-incidents").on("postgres_changes", { event: "*", schema: "public", table: "incidents" }, loadIncidents).subscribe();
@@ -417,6 +481,9 @@ elements.target_id.addEventListener("change", () => { clearNeighborhoodSelection
 [elements.neighborhoods, elements.starts_at, elements.expires_at].forEach((item) => item.addEventListener("change", updateScope));
 elements.incident_state.addEventListener("change", updateStateFields);
 elements.reason_code.addEventListener("change", updateReasonFields);
+elements.apply_delay_recommendation.addEventListener("click", () => {
+  if (delayRecommendation) elements.delay_minutes.value = String(delayRecommendation.minutes);
+});
 elements.next_service_window.addEventListener("click", useNextServiceWindow);
 elements.now_window.addEventListener("click", useNowWindow);
 elements.status_filter.addEventListener("change", renderIncidents);

@@ -1,0 +1,15 @@
+# Dictamen previo a publicación de SCRUM-45
+
+**APROBADO** · 30/11/2026 · Fase 4 de CRISP-DM. Se verificó la historia vigente, bajo SCRUM-30 y vinculada a SCRUM-19 y SCRUM-40. El administrador autorizado puede aplicar una recomendación de minutos en el formulario existente. El objetivo, los servicios, los permisos y las escrituras se conservan. [SCRUM-45](https://misabelbr.atlassian.net/browse/SCRUM-45)
+
+Base `15cf3a53d4bfb6b11c42272011eb4e4f849fa0c3`. La huella SHA-256 del listado de hashes de los diez archivos de la entrega en orden alfabético, excluido este dictamen, es `93097ded871f49179345ec5edc85ba478d86cefa3d6f53e07b82f11f30a0c511`. La versión revisada incluye este documento. La autorización de publicación procede de la solicitud del responsable.
+
+| Criterio | Artefacto y comprobación | Resultado | Estado |
+| --- | --- | --- | --- |
+| CV1 Datos y cálculo | `scripts/generate_delay_stats.mjs --check`, `web/data/demoras-sinteticas.json`, `tests/test_delay_estimate.mjs` | 416 pares servicio/motivo coinciden con el recuento y suma independientes del millón. Falla mecánica en D2-S001 (SIM-C01) da 68 min y en D2-S003 (SIM-C02) da 64 min. Otro en D2-S001 da 62 min. | cumple |
+| CV2 Muestra y respaldo | `web/admin/delay-estimate.js`, `tests/test_delay_estimate.mjs`, `web/admin/admin.js` | Pruebas de los cuatro alcances y corte de 29 a 30 observaciones, un solo motivo, alcance temporal vacío y ausencia de muestra. El texto dice cuándo se usa un grupo más general. | cumple |
+| CV3 Interacción | `web/admin/index.html`, `web/admin/admin.js`, `tests/test_delay_estimate_browser.spec.js` | Chromium verifica cambios de camión, servicio, motivo, barrio y vigencia, ocultación por suspensión, conservación de minutos, aplicación sin envío, una sola descarga y creación manual con HTTP 503 en el agregado. | cumple |
+| CV4 Regresión y presentación | `tests/test_delay_estimate_browser.spec.js`, `tests/test_visual_regression.js`, diff de archivos protegidos | 6/6 pruebas de Chromium con sesión y RPC simulados, 390/1440 px en claro y oscuro sin desbordamiento. Se verificaron alta con 79 min, edición manual con 83 y edición con 62 aplicados. Sin escrituras en Supabase durante las pruebas ni cambios en historial, permisos, catálogos, motor, gráficas, portal o simulación. | cumple |
+| CV5 Metodología y revisión | `README.md`, este dictamen, `git status`, diff de trabajo e índice | Se documentan fuente, media, respaldo y límite académico. El agregado de 21.683 bytes contiene semilla, periodo, conteos y sumas. No contiene filas, datos privados ni secretos. | cumple |
+
+Pasaron 12 pruebas Python, nueve suites Node, los validadores de catálogo, mapa, SQL e incidencias y las comprobaciones de sintaxis. `node scripts/export_synthetic_demo.mjs` confirmó 1.000.000 filas y la huella previa del conjunto `c21c82513c76280665c10a39daae2cf635faeeebc4fbd11b738f90cdf317b460`. La prueba de Chromium se ejecutó con Playwright 1.56.1 sobre un servidor local. El aviso sintético de Análisis exploratorio se verificó con la suite de integración. La comprobación de GitHub Pages se registra tras publicar.

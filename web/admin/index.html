@@ -14,6 +14,7 @@
     <script src="../config.js" defer></script>
     <script src="../incidents.js" defer></script>
     <script src="admin-core.js" defer></script>
+    <script src="delay-estimate.js" defer></script>
     <script src="admin.js" defer></script>
   </head>
   <body class="admin-body">
@@ -49,7 +50,11 @@
               <details class="optional-scope"><summary>Limitar a barrios específicos (opcional)</summary><label>Barrios incluidos<select id="neighborhoods" multiple size="6" aria-describedby="neighborhood-help"></select><small id="neighborhood-help">Sin selección se incluyen automáticamente los barrios del objetivo que tengan servicio dentro de la vigencia.</small></label></details>
               <div class="form-grid two"><label>Estado<select id="incident-state" required><option value="DEMORA">Demora</option><option value="SERVICIO_SUSPENDIDO">Servicio suspendido</option></select></label><label>Motivo<select id="reason-code" required><option value="LLUVIA">Lluvia</option><option value="FALLA_MECANICA">Falla mecánica</option><option value="PROBLEMA_TECNICO">Problema técnico</option><option value="OTRO">Otro</option></select></label></div>
               <label id="reason-detail-field" hidden>Describe el otro motivo<input id="reason-detail" maxlength="240" minlength="3" /></label>
-              <label id="delay-field">Demora estimada en minutos<input id="delay-minutes" type="number" min="1" max="1440" value="45" required /></label>
+              <label id="delay-field">Demora estimada en minutos<input id="delay-minutes" type="number" min="1" max="1440" value="45" aria-describedby="delay-recommendation-text" required /></label>
+              <div id="delay-recommendation" class="delay-recommendation" hidden>
+                <div role="status"><strong id="delay-recommendation-text"></strong><p id="delay-recommendation-detail" hidden></p></div>
+                <button id="apply-delay-recommendation" class="ghost-button" type="button" hidden>Aplicar sugerencia</button>
+              </div>
               <div class="date-presets" aria-label="Opciones rápidas de vigencia"><span>Vigencia:</span><button id="next-service-window" type="button">Próximo servicio</button><button id="now-window" type="button">Ahora + 4 horas</button></div>
               <div class="form-grid two"><label>Inicio (hora de Santa Cruz)<input id="starts-at" type="datetime-local" required /></label><label>Vencimiento (hora de Santa Cruz)<input id="expires-at" type="datetime-local" required /></label></div>
               <label>Observaciones (opcional)<textarea id="notes" maxlength="1000" rows="3"></textarea></label>

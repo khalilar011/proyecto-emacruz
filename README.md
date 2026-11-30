@@ -112,6 +112,14 @@ No hay contraseñas ni claves privadas en el repositorio. La ruta `/admin/` es u
 
 La web pública recibe el cambio por Realtime o en la consulta periódica. El horario del Excel no cambia: la demora se muestra como información adicional. La tabla permite editar y retirar; retirar exige confirmación y conserva el historial.
 
+### Recomendación de demora en Administración
+
+Al configurar una **DEMORA**, el formulario muestra una media redondeada de los minutos estimados de incidencias sintéticas con el mismo motivo. El agregado se calcula fuera del navegador con la secuencia existente de un millón de registros, semilla `20261111`, del 01/01/2005 al 19/11/2026. Cada demora se cuenta una sola vez, por su servicio principal, que identifica camión, barrio, día y turno. Para varios servicios se divide la suma de sus minutos entre el total de observaciones.
+
+Se usan los servicios afectados por el objetivo, los barrios y la vigencia. Con menos de 30 observaciones se amplía primero a los mismos camiones y días, después a esos camiones y finalmente a todo el catálogo, manteniendo el motivo. La tarjeta indica el alcance usado y el tamaño de la muestra. El mínimo de 30 es una decisión de la demostración. La sugerencia describe el conjunto sintético y carece de validación operativa. Pulsar **Aplicar sugerencia** copia los minutos al campo editable. La publicación sigue usando el formulario habitual.
+
+Regenera el agregado con `node scripts/generate_delay_stats.mjs`. Verifica su reproducibilidad con `node scripts/generate_delay_stats.mjs --check` y los cálculos con `node tests/test_delay_estimate.mjs`. El navegador descarga solo conteos y sumas.
+
 ### Analizar incidencias desde el navegador
 
 Una cuenta incluida en `admin_users` puede abrir **Análisis exploratorio** sin volver a iniciar sesión. El modo demostración genera y procesa exactamente 1.000.000 de registros sintéticos con semilla fija, sin insertarlos en `incidents` ni enviarlos al navegador; el modo historial usa una fila actual por incidencia y conserva las retiradas. El motor acumula estadísticas en flujo, comprime perfiles equivalentes con conteos ponderados y ejecuta Apriori con resultados idénticos a la expansión individual. El botón solo confirma el éxito después de guardar la ejecución.

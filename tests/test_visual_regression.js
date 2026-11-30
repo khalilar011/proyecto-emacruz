@@ -17,7 +17,7 @@ const protectedHashes = {
   "web/schedule-utils.js": "eed8abc0c9c90c869ddf75dbefee5395f3e8939ccd19eb59f2a1a9f0404cca2e",
   "web/supabase-data.js": "7c976b949416f5b8a5f95019491e6950307143851180fc3626c08dbce7fc6000",
   "web/admin/admin-core.js": "66794dc48635fa40a47e5c645c578ee959be00881ae62cc50abdf2aaa3ed8576",
-  "web/admin/admin.js": "86c8e445e32fbd3d0a39549176da52296cc729dc8f822b6a01468fd37175841f",
+  "web/admin/admin.js": "741d3333121d82f00c956f13579be3f986d937f81434e8383ea33472aeb7d89f",
   "web/config.js": "ef8bad501d1d4c47e996baf2e53e92103b2f966c08f45d817aacae884f678c38",
   "supabase/functions/mining-analysis/index.ts": "ff24105819947d4609ecf9f01a5d75ac32ffd5e0d502a6b81e858507191177a5",
   "supabase/functions/_shared/mining-engine.mjs": "bee36d5df3b904bb4c9b3d240968840c489699847a58a6a2ce11c21e87ef8c24",
