@@ -11,13 +11,13 @@ const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "u
 const hash = (relativePath) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, relativePath))).digest("hex");
 
 const protectedHashes = {
-  "web/app.js": "2c2648a1982b4f83aeae5dc414f418e0dbcc4faae8b7aab781fcdedc90bb0d29",
+  "web/app.js": "fa689a531c39058d86e9fef4b6bb13e0f1708c93bf804ba63f13714a09f45a1b",
   "web/incidents.js": "3eee6d2bd7d618c6e3ada77a4bb8dd2062b9bf1adfaf331f34a5ac265be95ed0",
   "web/map-viewer.js": "8ef166c23919135fa2bd8300803304d472fd931161b598568e2b0f5bfc42e90f",
   "web/schedule-utils.js": "eed8abc0c9c90c869ddf75dbefee5395f3e8939ccd19eb59f2a1a9f0404cca2e",
   "web/supabase-data.js": "7c976b949416f5b8a5f95019491e6950307143851180fc3626c08dbce7fc6000",
   "web/admin/admin-core.js": "66794dc48635fa40a47e5c645c578ee959be00881ae62cc50abdf2aaa3ed8576",
-  "web/admin/admin.js": "741d3333121d82f00c956f13579be3f986d937f81434e8383ea33472aeb7d89f",
+  "web/admin/admin.js": "a9f86816e6e70a1e48d2a125b79ca8768950ecf44e99735ebfc42c660ec33b2f",
   "web/config.js": "ef8bad501d1d4c47e996baf2e53e92103b2f966c08f45d817aacae884f678c38",
   "supabase/functions/mining-analysis/index.ts": "ff24105819947d4609ecf9f01a5d75ac32ffd5e0d502a6b81e858507191177a5",
   "supabase/functions/_shared/mining-engine.mjs": "bee36d5df3b904bb4c9b3d240968840c489699847a58a6a2ce11c21e87ef8c24",

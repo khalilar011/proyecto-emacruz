@@ -4,6 +4,7 @@ const config = window.ALERTA_RUTA_CONFIG || {};
 const adminCore = window.AlertaRutaAdminCore;
 const miningView = window.AlertaRutaMiningView;
 const DEFAULT_DEMO_PERIOD = { start: "2005-01-01", end: "2026-11-19" };
+const truckChartFont = { family: '"Alerta Ruta Truck", "Helvetica Neue", Helvetica, Arial, sans-serif' };
 const elements = Object.fromEntries([
   "setup-panel", "access-panel", "access-message", "dashboard", "session-user", "logout",
   "refresh-analysis", "analysis-message", "mode-notice", "data-mode", "period-start", "period-end",
@@ -23,7 +24,7 @@ let catalog = { barrios: [], servicios: [] };
 let lastRenderedRun = null;
 
 function setMessage(message, error = false) {
-  elements.analysis_message.textContent = message;
+  elements.analysis_message.textContent = formatTruckCodes(message);
   elements.analysis_message.classList.toggle("error", error);
 }
 
@@ -47,7 +48,7 @@ async function loadCatalog() {
   const neighborhoods = [...catalog.barrios].sort((left, right) => left.nombre.localeCompare(right.nombre, "es"));
   elements.neighborhood_filter.append(...neighborhoods.map((item) => option(item.id, item.nombre)));
   const trucks = [...new Set(catalog.servicios.map((item) => item.camion))].sort();
-  elements.truck_filter.append(...trucks.map((truck) => option(truck, truck)));
+  elements.truck_filter.append(...trucks.map((truck) => option(truck, formatTruckCodes(truck))));
 }
 
 function showModeNotice(mode, recordCount = null, generatedCount = null) {
@@ -87,7 +88,7 @@ function chartConfig(type, rows, options = {}) {
   return {
     type,
     data: {
-      labels: rows.map((row) => row.label),
+      labels: rows.map((row) => formatTruckCodes(row.label)),
       datasets: [{
         label: options.datasetLabel || "Registros",
         data: rows.map((row) => row.count),
@@ -105,11 +106,15 @@ function chartConfig(type, rows, options = {}) {
       indexAxis: options.horizontal ? "y" : "x",
       plugins: {
         legend: { display: type === "doughnut", position: "bottom", labels: { color: theme.text } },
-        tooltip: { callbacks: { label: (context) => `${context.label}: ${context.raw} registro(s)` } },
+        tooltip: {
+          titleFont: options.labelFont,
+          bodyFont: options.labelFont,
+          callbacks: { label: (context) => `${context.label}: ${context.raw} registro(s)` },
+        },
       },
       scales: type === "doughnut" ? {} : {
         y: { beginAtZero: true, ticks: { precision: 0, color: theme.text }, grid: { color: theme.grid } },
-        x: { beginAtZero: options.horizontal, ticks: { precision: options.horizontal ? 0 : undefined, color: theme.text }, grid: { color: theme.grid } },
+        x: { beginAtZero: options.horizontal, ticks: { precision: options.horizontal ? 0 : undefined, color: theme.text, font: options.labelFont }, grid: { color: theme.grid } },
       },
     },
   };
@@ -134,7 +139,7 @@ function renderComparison(body, rows, firstLabel, normalizedRates) {
   for (const row of (rows || []).slice(0, 12)) {
     const tr = document.createElement("tr");
     tr.append(
-      cell(row.label, firstLabel),
+      cell(formatTruckCodes(row.label), firstLabel),
       cell(formatNumber(row.count), "Registros"),
       cell(formatNumber(row.programmed_services), "Programados"),
       cell(normalizedRates && row.incidents_per_100_programmed !== null
@@ -164,10 +169,10 @@ function renderRules(run) {
     const card = document.createElement("article");
     card.className = "rule-card";
     const title = document.createElement("h3");
-    title.append(document.createTextNode(rule.antecedent_label || rule.antecedent.join(" + ")));
+    title.append(document.createTextNode(formatTruckCodes(rule.antecedent_label || rule.antecedent.join(" + "))));
     const arrow = document.createElement("span");
     arrow.textContent = " → ";
-    title.append(arrow, document.createTextNode(rule.consequent_label || rule.consequent.join(" + ")));
+    title.append(arrow, document.createTextNode(formatTruckCodes(rule.consequent_label || rule.consequent.join(" + "))));
     const metrics = document.createElement("div");
     metrics.className = "rule-metrics";
     [
@@ -181,7 +186,7 @@ function renderRules(run) {
       metrics.append(pill);
     });
     const interpretation = document.createElement("p");
-    interpretation.textContent = rule.interpretation;
+    interpretation.textContent = formatTruckCodes(rule.interpretation);
     card.append(title, metrics, interpretation);
     elements.rules_list.append(card);
   }
@@ -192,7 +197,7 @@ function renderFindings(run) {
   const findings = Array.isArray(run.findings) ? run.findings : [];
   for (const finding of findings) {
     const item = document.createElement("li");
-    item.textContent = finding;
+    item.textContent = formatTruckCodes(finding);
     elements.findings_list.append(item);
   }
 }
@@ -267,7 +272,7 @@ function renderRun(run) {
 
   const datasetLabel = demoMode ? "Registros sintéticos" : "Incidencias registradas";
   renderChart("neighborhood-chart", "bar", chartData.neighborhoods || [], { horizontal: true, datasetLabel });
-  renderChart("truck-chart", "bar", chartData.trucks || [], { datasetLabel });
+  renderChart("truck-chart", "bar", chartData.trucks || [], { datasetLabel, labelFont: truckChartFont });
   renderChart("reason-chart", "doughnut", chartData.reasons || [], { datasetLabel });
   renderChart("weekday-chart", "bar", chartData.weekdays || [], { datasetLabel });
   renderChart("shift-chart", "bar", chartData.shifts || [], { datasetLabel });
@@ -405,6 +410,8 @@ async function initialize() {
     elements.logout.hidden = false;
     elements.dashboard.hidden = false;
     await loadCatalog();
+    // Canvas necesita que la fuente esté disponible antes de dibujar sus etiquetas.
+    await document.fonts.load('12px "Alerta Ruta Truck"', "🚛").catch(() => {});
     await loadLatest();
   } catch (error) {
     elements.setup_panel.hidden = false;

@@ -10,6 +10,7 @@
     <script src="../theme.js"></script>
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="simulacion.css" />
+    <script src="../truck-label.js" defer></script>
     <script src="simulacion.js" defer></script>
   </head>
   <body class="simulation-page">
@@ -29,7 +30,7 @@
           <h1 id="simulation-title">Una ruta sencilla.<br /><span>Tres eventos por observar.</span></h1>
           <p>Demostración reproducible de eventos discretos para Optimización Empresarial III. <span>No es seguimiento GPS real.</span></p>
         </div>
-        <div class="route-identity" aria-label="Datos de la demostración"><span>Camión</span><strong>SIM-C01</strong><small>Sábado · inicio 08:00</small></div>
+        <div class="route-identity" aria-label="Datos de la demostración"><span>Camión</span><strong>🚛&nbsp;SIM-C01</strong><small>Sábado · inicio 08:00</small></div>
       </section>
 
       <section class="simulation-grid" aria-label="Panel de simulación">
@@ -41,7 +42,7 @@
 
           <div class="route-stage">
             <svg id="route-map" viewBox="0 0 900 400" role="img" aria-labelledby="route-map-title route-map-description">
-              <title id="route-map-title">Recorrido ilustrativo de SIM-C01</title>
+              <title id="route-map-title">Recorrido ilustrativo de 🚛&nbsp;SIM-C01</title>
               <desc id="route-map-description">Trayectoria esquemática entre Santa Clara, La Santa Cruz y Fleig. No representa cartografía ni GPS real.</desc>
               <defs>
                 <linearGradient id="route-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16a779" /><stop offset="1" stop-color="#f4b942" /></linearGradient>
@@ -121,7 +122,7 @@
         <div class="model-copy"><p>Por parada se genera un tiempo de recolección triangular <strong>T(18, 24, 32)</strong> minutos; por tramo, desplazamiento triangular <strong>T(20, 28, 38)</strong> minutos. Cada tramo tiene 50 % de probabilidad de una demora uniforme discreta entre <strong>4 y 12 minutos</strong>.</p><p>La semilla <strong>20261123</strong> fija el mismo plan en cada reinicio. Estos tiempos son supuestos del experimento y permanecen separados de las ventanas de servicio del catálogo.</p></div>
       </section>
 
-      <div id="simulation-error" class="error-panel simulation-error" hidden role="alert"><strong>No se pudo iniciar la simulación.</strong><p id="simulation-error-message">El catálogo no coincide con los tres servicios sabatinos esperados para SIM-C01.</p></div>
+      <div id="simulation-error" class="error-panel simulation-error" hidden role="alert"><strong>No se pudo iniciar la simulación.</strong><p id="simulation-error-message">El catálogo no coincide con los tres servicios sabatinos esperados para 🚛&nbsp;SIM-C01.</p></div>
     </main>
 
     <footer><div class="footer-brand"><img src="../assets/brand/alerta-ruta-lockup.webp" alt="Alerta Ruta — Sistema inteligente de alertas" width="240" height="120" /><div><strong>Plataforma urbana académica</strong><p>Prototipo universitario · Distrito Municipal N.º 2</p></div></div><p>Simulación local en el navegador · Sin GPS ni persistencia</p></footer>

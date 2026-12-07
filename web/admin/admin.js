@@ -60,7 +60,7 @@ function renderDelayRecommendation(scope = currentScope()) {
   const { minutes, count, level } = delayRecommendation;
   elements.delay_recommendation_text.textContent = `Recomendación basada en datos sintéticos: ${minutes} minutos`;
   const trucks = level === "reason" ? "" : ` · ${scope.camiones.join(", ")}`;
-  elements.delay_recommendation_detail.textContent = `${recommendationScopes[level]}${trucks} · ${reasonLabels[reason]} · ${count.toLocaleString("es-BO")} observaciones sintéticas`;
+  elements.delay_recommendation_detail.textContent = formatTruckCodes(`${recommendationScopes[level]}${trucks} · ${reasonLabels[reason]} · ${count.toLocaleString("es-BO")} observaciones sintéticas`);
   elements.delay_recommendation_detail.hidden = false;
   elements.apply_delay_recommendation.hidden = false;
 }
@@ -109,7 +109,7 @@ function inputToIso(value) {
 }
 
 function setMessage(element, message, success = false) {
-  element.textContent = message;
+  element.textContent = formatTruckCodes(message);
   element.classList.toggle("success", success);
 }
 
@@ -138,7 +138,7 @@ function serviceById(id) {
 
 function serviceLabel(service) {
   const barrio = barrioById(service.barrio_id);
-  return adminCore.serviceLabel(service, barrio);
+  return formatTruckCodes(adminCore.serviceLabel(service, barrio));
 }
 
 function targetServices() {
@@ -152,7 +152,7 @@ function renderTargetCoverage() {
   const services = targetServices();
   const title = document.createElement("strong");
   title.textContent = elements.target_type.value === "truck"
-    ? `Barrios atendidos por ${elements.target_id.value} en la semana tipo`
+    ? `Barrios atendidos por ${formatTruckCodes(elements.target_id.value)} en la semana tipo`
     : "Servicio seleccionado";
   const grouped = new Map();
   for (const service of services) {
@@ -175,7 +175,7 @@ function updateTargetOptions(preferred) {
   const previous = preferred || elements.target_id.value;
   elements.target_id.replaceChildren();
   if (elements.target_type.value === "truck") {
-    [...new Set(catalog.servicios.map((item) => item.camion))].sort().forEach((truck) => elements.target_id.append(option(truck, truck)));
+    [...new Set(catalog.servicios.map((item) => item.camion))].sort().forEach((truck) => elements.target_id.append(option(truck, formatTruckCodes(truck))));
   } else {
     catalog.servicios.forEach((service) => {
       const barrio = catalog.barrios.find((item) => item.id === service.barrio_id);
@@ -316,7 +316,7 @@ function renderIncidents() {
     const state = document.createElement("small");
     state.textContent = row.state;
     statusCell.append(pill, state);
-    const targetCell = td(`${row.primary_target_type === "truck" ? "Camión" : "Servicio"}: ${row.primary_target_id}`, "Servicios afectados");
+    const targetCell = td(`${row.primary_target_type === "truck" ? "Camión" : "Servicio"}: ${formatTruckCodes(row.primary_target_id)}`, "Servicios afectados");
     const scope = document.createElement("details");
     const scopeSummary = document.createElement("summary");
     scopeSummary.textContent = `${(row.affected_service_ids || []).length} servicio(s) · ${(row.affected_neighborhood_ids || []).length} barrio(s)`;
@@ -329,7 +329,7 @@ function renderIncidents() {
     }
     scope.append(scopeSummary, scopeList);
     targetCell.append(scope);
-    const reasonCell = td(row.reason_detail, "Motivo");
+    const reasonCell = td(formatTruckCodes(row.reason_detail), "Motivo");
     const reasonCode = document.createElement("small");
     reasonCode.textContent = reasonLabels[row.reason_code] || row.reason_code;
     reasonCell.append(reasonCode);

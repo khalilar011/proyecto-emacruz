@@ -90,7 +90,7 @@ function renderStatus(barrio) {
   }
   elements.status_message.textContent = state === "SERVICIO_SUSPENDIDO"
     ? "El servicio programado está suspendido en este prototipo. Conserva tus residuos hasta una nueva actualización."
-    : state === "DEMORA" ? `Demora registrada: ${incident.motivo}` : "No hay demora prevista";
+    : state === "DEMORA" ? `Demora registrada: ${formatTruckCodes(incident.motivo)}` : "No hay demora prevista";
   const details = [
     ["Motivo", incident.motivo],
     ["Retraso estimado", incident.estimacion_minutos ? `${incident.estimacion_minutos} minutos` : "No indicado"],
@@ -103,7 +103,7 @@ function renderStatus(barrio) {
     const item = document.createElement("span");
     const strong = document.createElement("strong");
     strong.textContent = `${label}: `;
-    item.append(strong, document.createTextNode(escapeText(value)));
+    item.append(strong, document.createTextNode(formatTruckCodes(escapeText(value))));
     elements.status_details.append(item);
   }
   elements.status_disclaimer.textContent = "Incidencia simulada.";
@@ -120,7 +120,7 @@ function renderNext(barrio) {
   const [year, month, day] = next.fecha.split("-");
   elements.next_service.textContent = next.en_curso ? "En curso según la programación" : next.dia_nombre;
   elements.next_time.textContent = `${day}/${month}/${year} · ${next.inicio}–${next.fin} (hora de Santa Cruz)`;
-  elements.next_truck.textContent = next.camion;
+  elements.next_truck.textContent = formatTruckCodes(next.camion);
 }
 
 function renderWeek(barrio) {
@@ -137,7 +137,7 @@ function renderWeek(barrio) {
     if (service) {
       const truck = document.createElement("span");
       truck.className = "truck";
-      truck.textContent = service.camion;
+      truck.textContent = formatTruckCodes(service.camion);
       card.append(truck);
     }
     elements.week_grid.append(card);

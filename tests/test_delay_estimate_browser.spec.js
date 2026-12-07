@@ -45,7 +45,11 @@ for (const width of [390, 1440]) {
       const detail = page.locator("#delay-recommendation-detail");
       const minutes = page.locator("#delay-minutes");
       await expect(text).toHaveText("Recomendación basada en datos sintéticos: 67 minutos");
-      await expect(detail).toContainText("SIM-C01 · Lluvia");
+      await expect(detail).toContainText("🚛 SIM-C01 · Lluvia");
+      await expect(page.locator('#target-id option[value="SIM-C08"]')).toHaveText("🚛 SIM-C08");
+      await expect(page.locator("#scope-preview li").first()).toContainText("🚛 SIM-C01");
+      await page.locator("#alerts-body details summary").click();
+      await expect(page.locator("#alerts-body details li")).toContainText(/🚛\s+SIM-C\d{2}/);
       await expect(detail).toContainText("observaciones sintéticas");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
@@ -118,4 +122,6 @@ test("si falla el agregado, una alerta manual sigue publicándose", async ({ pag
   await page.locator("#delay-minutes").fill("79");
   await page.locator("#publish-button").click();
   await expect(page.locator("#form-message")).toHaveText("Alerta publicada.");
+  const [{ params }] = await page.evaluate(() => window.testRpcCalls);
+  expect(params.p_target_id).toBe("SIM-C01");
 });

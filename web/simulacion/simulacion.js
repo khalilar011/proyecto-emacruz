@@ -333,7 +333,7 @@
         render();
       })
       .catch((error) => {
-        errorMessage.textContent = error.message;
+        errorMessage.textContent = formatTruckCodes(error.message);
         errorPanel.hidden = false;
       });
   }

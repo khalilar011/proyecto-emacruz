@@ -13,6 +13,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 1000
       await expect(page.locator("#start-simulation")).toBeEnabled();
       await expect(page.getByText("SIMULACIÓN ACADÉMICA · RECORRIDO ILUSTRATIVO")).toBeVisible();
       await expect(page.getByText("No es seguimiento GPS real.")).toBeVisible();
+      await expect(page.locator(".route-identity strong")).toHaveText("🚛 SIM-C01");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
       expect(await page.locator("html").getAttribute("data-theme")).toBe(colorScheme);
       await page.screenshot({ path: `/tmp/alerta-ruta-${viewport.width}-${colorScheme}.png`, fullPage: true });
